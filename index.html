@@ -13,23 +13,23 @@
        link do repositório (URL_BASE abaixo). O resto da engine é automático.
        ==================================================================== -->
   <meta name="theme-color" content="#f6c1cd">
-  <title>Convite 15 anos Nycolle</title>
+  <title>Convite Mavie 1 aninho</title>
 
   <!-- Cole aqui a URL base do convite publicado no GitHub Pages -->
   <!-- Ex.: https://convitepremium.github.io/convite-premium-Joao/ -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Convite 15 anos Nycolle">
+  <meta property="og:title" content="Convite Mavie 1 aninho">
   <meta property="og:description" content="Clique para abrir o convite">
-  <meta property="og:url" content="https://convitepremium.github.io/convites-premium-Nycolle/">
-  <meta property="og:image" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
-  <meta property="og:image:secure_url" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
+  <meta property="og:url" content="https://convitepremium.github.io/convites-premium-Mavie/">
+  <meta property="og:image" content="https://convitepremium.github.io/convites-premium-Mavie/assets/preview-whatsapp.jpg">
+  <meta property="og:image:secure_url" content="https://convitepremium.github.io/convites-premium-Mavie/assets/preview-whatsapp.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Convite 15 anos Nycolle">
+  <meta name="twitter:title" content="Convite Mavie 1 aninho">
   <meta name="twitter:description" content="Clique para abrir o convite">
-  <meta name="twitter:image" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
+  <meta name="twitter:image" content="https://convitepremium.github.io/convites-premium-Mavie/assets/preview-whatsapp.jpg">
   <!-- Fim do bloco de preview -->
 
   <link rel="preload" href="assets/opening.webp" as="image">
@@ -737,13 +737,15 @@
 
       Object.entries(buttons).forEach(([key,el])=>{
         if(!el) return;
-        if(key === "counter"){
+
+        // Adiciona a bolinha de redimensionar sem apagar o texto dos botões Voltar.
+        // Antes, o innerHTML substituía todo o conteúdo do botão e removia “Voltar”.
+        if(!el.querySelector(".resize")){
           const resizeHandle = document.createElement("span");
           resizeHandle.className = "resize";
           el.appendChild(resizeHandle);
-        } else {
-          el.innerHTML = '<span class="resize"></span>';
         }
+
         el.addEventListener("pointerdown", e=>{
           if(!document.body.classList.contains("editor-on")) return;
           e.preventDefault(); e.stopPropagation(); selectArea(key);
