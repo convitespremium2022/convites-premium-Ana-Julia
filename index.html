@@ -13,23 +13,23 @@
        link do repositório (URL_BASE abaixo). O resto da engine é automático.
        ==================================================================== -->
   <meta name="theme-color" content="#f6c1cd">
-  <title>Convite Ana Julia 15 anos</title>
+  <title>Convite 15 anos Nycolle</title>
 
   <!-- Cole aqui a URL base do convite publicado no GitHub Pages -->
   <!-- Ex.: https://convitepremium.github.io/convite-premium-Joao/ -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Convite Ana Julia 15 anos">
+  <meta property="og:title" content="Convite 15 anos Nycolle">
   <meta property="og:description" content="Clique para abrir o convite">
-  <meta property="og:url" content="https://convitepremium.github.io/convites-premium-Ana-Julia/">
-  <meta property="og:image" content="https://convitepremium.github.io/convites-premium-Ana-Julia/assets/preview-whatsapp.jpg">
-  <meta property="og:image:secure_url" content="https://convitepremium.github.io/convites-premium-Ana-Julia/assets/preview-whatsapp.jpg">
+  <meta property="og:url" content="https://convitepremium.github.io/convites-premium-Nycolle/">
+  <meta property="og:image" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
+  <meta property="og:image:secure_url" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Convite Ana Julia 15 anos">
+  <meta name="twitter:title" content="Convite 15 anos Nycolle">
   <meta name="twitter:description" content="Clique para abrir o convite">
-  <meta name="twitter:image" content="https://convitepremium.github.io/convites-premium-Ana-Julia/assets/preview-whatsapp.jpg">
+  <meta name="twitter:image" content="https://convitepremium.github.io/convites-premium-Nycolle/assets/preview-whatsapp.jpg">
   <!-- Fim do bloco de preview -->
 
   <link rel="preload" href="assets/opening.webp" as="image">
@@ -213,7 +213,7 @@
           presentes:true,
           dresscode:true,
           manual:true,
-          contagemfalse
+          contagem:true
         }, CFG.telas || {}),
         textos: Object.assign(
           { abrir:"Toque para abrir", pularVideo:"Pular vídeo", voltar:"Voltar", ativarMusica:"Ativar música" },
@@ -328,20 +328,9 @@
         });
       } catch(e){}
 
-      // Estado do editor declarado antes de qualquer evento/aplicação.
-      // Isso evita erro de inicialização que poderia interromper a engine
-      // antes de registrar o clique da tela de abertura.
-      let selected = "confirm";
-      const backTextConfig = {
-        backGift: (C.botoesVoltar.presentes||{}).mostrarTexto !== false,
-        backDress: (C.botoesVoltar.dresscode||{}).mostrarTexto !== false,
-        backManual: (C.botoesVoltar.manual||{}).mostrarTexto !== false,
-        backCountdown: (C.botoesVoltar.contagem||{}).mostrarTexto !== false
-      };
-
       // Remove de verdade os hotspots e telas desativados.
-      $("showBackText")?.addEventListener("change",()=>{
-        if(!selected || !selected.startsWith("back")) return;
+      $("showBackText").addEventListener("change",()=>{
+        if(!selected.startsWith("back")) return;
         backTextConfig[selected] = $("showBackText").checked;
         applyBackText(); exportAreas();
       });
@@ -354,6 +343,12 @@
       if(!hasManual) $("manualScreen")?.remove();
       if(!hasCountdown) $("countdownScreen")?.remove();
 
+      const backTextConfig = {
+        backGift: (C.botoesVoltar.presentes||{}).mostrarTexto !== false,
+        backDress: (C.botoesVoltar.dresscode||{}).mostrarTexto !== false,
+        backManual: (C.botoesVoltar.manual||{}).mostrarTexto !== false,
+        backCountdown: (C.botoesVoltar.contagem||{}).mostrarTexto !== false
+      };
       function applyBackText(){
         ["backGift","backDress","backManual","backCountdown"].forEach(key=>{
           const el=buttons[key]; if(!el) return;
@@ -645,7 +640,7 @@
       });
       applyHotspots();
       const params = new URLSearchParams(location.search);
-      selected = areaSelect.value || Object.keys(HOTSPOTS)[0] || "confirm";
+      let selected = areaSelect.value || Object.keys(HOTSPOTS)[0] || "confirm";
 
       function editorScreenFor(key){
         if(key === "counter" || key === "backCountdown") return "countdownScreen";
@@ -742,15 +737,13 @@
 
       Object.entries(buttons).forEach(([key,el])=>{
         if(!el) return;
-
-        // Adiciona a bolinha de redimensionar sem apagar o texto dos botões Voltar.
-        // Antes, o innerHTML substituía todo o conteúdo do botão e removia “Voltar”.
-        if(!el.querySelector(".resize")){
+        if(key === "counter"){
           const resizeHandle = document.createElement("span");
           resizeHandle.className = "resize";
           el.appendChild(resizeHandle);
+        } else {
+          el.innerHTML = '<span class="resize"></span>';
         }
-
         el.addEventListener("pointerdown", e=>{
           if(!document.body.classList.contains("editor-on")) return;
           e.preventDefault(); e.stopPropagation(); selectArea(key);
